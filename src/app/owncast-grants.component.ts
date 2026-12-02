@@ -1,3 +1,4 @@
+import { GrantUserPickerComponent } from './grant-user-picker.component';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,7 +46,7 @@ function isGrantAction(a: string): a is GrantAction {
 @Component({
   selector: 'hug-owncast-grants',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, GrantUserPickerComponent],
   templateUrl: './owncast-grants.component.html',
   styleUrl: './owncast-grants.component.scss',
 })
