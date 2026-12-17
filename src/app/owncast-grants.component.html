@@ -35,14 +35,16 @@
 
     <div class="owncast-field">
       <label for="owncast-grants-user">User subject</label>
-      <hug-owncast-grant-user-picker
+      <input
+        id="owncast-grants-user"
         name="userSubject"
-        inputId="owncast-grants-user"
-        testId="owncast-grants-user"
         [ngModel]="userSubject()"
         (ngModelChange)="userSubject.set($event)"
-        describedBy="owncast-grants-user-help owncast-grants-user-err"
-        [invalid]="userInvalid()"></hug-owncast-grant-user-picker>
+        data-testid="owncast-grants-user"
+        aria-describedby="owncast-grants-user-help owncast-grants-user-err"
+        [attr.aria-invalid]="userInvalid()"
+        autocomplete="off"
+      />
       <p class="owncast-field__help" id="owncast-grants-user-help">
         The user's stable Casdoor subject (e.g. <code>google:alice&#64;gmail.com</code>).
       </p>
@@ -182,13 +184,15 @@
       <form (ngSubmit)="loadHistory()" novalidate class="owncast-grants__history-form">
         <div class="owncast-field">
           <label for="owncast-grants-history-user">User subject</label>
-          <hug-owncast-grant-user-picker
-        name="historyUser"
-        inputId="owncast-grants-history-user"
-        testId="owncast-grants-history-user"
-        [ngModel]="historyUser()"
-        (ngModelChange)="historyUser.set($event)"
-        describedBy="owncast-grants-history-help"></hug-owncast-grant-user-picker>
+          <input
+            id="owncast-grants-history-user"
+            name="historyUser"
+            [ngModel]="historyUser()"
+            (ngModelChange)="historyUser.set($event)"
+            data-testid="owncast-grants-history-user"
+            aria-describedby="owncast-grants-history-help"
+            autocomplete="off"
+          />
           <p class="owncast-field__help" id="owncast-grants-history-help">The full grant/timeout/ban history (active + revoked) for a principal.</p>
         </div>
         <button type="submit" class="owncast-btn owncast-btn--secondary" [disabled]="historyLoading()" data-testid="owncast-grants-history-load">
