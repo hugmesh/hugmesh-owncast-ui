@@ -20,33 +20,33 @@ Feature: Role-aware owncast console nav — each role sees only what it can use
   So that the optional streaming service degrades gracefully per role
 
   Scenario: a streamer sees only the My Stream nav link
-    Given "streamer-a" has a seeded session
-    When "streamer-a" navigates to "/owncast/stream"
-    Then "streamer-a" sees the "stream" nav link
-    And "streamer-a" does not see the "grants" nav link
-    And "streamer-a" does not see the "moderation" nav link
+    Given "e2e-owncast" has a seeded session
+    When "e2e-owncast" navigates to "/owncast/stream"
+    Then "e2e-owncast" sees the "stream" nav link
+    And "e2e-owncast" does not see the "grants" nav link
+    And "e2e-owncast" does not see the "moderation" nav link
 
   Scenario: a mod sees Moderation but not Broadcast grants
-    Given "mod-a" has a seeded session
-    When "mod-a" navigates to "/owncast/moderation"
-    Then "mod-a" sees the "moderation" nav link
-    And "mod-a" does not see the "grants" nav link
+    Given "e2e-mod" has a seeded session
+    When "e2e-mod" navigates to "/owncast/moderation"
+    Then "e2e-mod" sees the "moderation" nav link
+    And "e2e-mod" does not see the "grants" nav link
 
   Scenario: an admin sees My Stream, Broadcast grants and Moderation
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/owncast/grants"
-    Then "admin-domain-a" sees the "stream" nav link
-    And "admin-domain-a" sees the "grants" nav link
-    And "admin-domain-a" sees the "moderation" nav link
+    Given "e2e-owncast-admin" has a seeded session
+    When "e2e-owncast-admin" navigates to "/owncast/grants"
+    Then "e2e-owncast-admin" sees the "stream" nav link
+    And "e2e-owncast-admin" sees the "grants" nav link
+    And "e2e-owncast-admin" sees the "moderation" nav link
 
   Scenario: a superadmin sees every owncast nav link
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/owncast/grants"
-    Then "superadmin" sees the "stream" nav link
-    And "superadmin" sees the "grants" nav link
-    And "superadmin" sees the "moderation" nav link
+    Given "e2e-owncast-superadmin" has a seeded session
+    When "e2e-owncast-superadmin" navigates to "/owncast/grants"
+    Then "e2e-owncast-superadmin" sees the "stream" nav link
+    And "e2e-owncast-superadmin" sees the "grants" nav link
+    And "e2e-owncast-superadmin" sees the "moderation" nav link
 
   Scenario: a user with no owncast role sees an empty console nav (greyed-out / no access)
-    Given "plain-user" has a seeded session
-    When "plain-user" navigates to "/owncast/forbidden"
-    Then "plain-user" sees an empty owncast console nav
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/owncast/forbidden"
+    Then "e2e-user" sees an empty owncast console nav

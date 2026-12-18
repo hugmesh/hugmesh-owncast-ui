@@ -24,55 +24,55 @@ Feature: Moderation Kill and Restore — confirm-gated ban with the streamer con
   So that rule-breaking broadcasts stop immediately and reversibly
 
   Scenario: a mod kills a public stream (accepting the confirm) and later restores it
-    Given "admin-domain-a" signs in with a real Casdoor session
-    And "admin-domain-a" has cleared broadcast overrides for "google:streamer-a@example.test"
+    Given "e2e-owncast-admin" signs in with a real Casdoor session
+    And "e2e-owncast-admin" has cleared broadcast overrides for "google:streamer-a@example.test"
     # Victim-creates-first: the streamer owns their stream and is genuinely public.
-    Given "streamer-a" signs in with a real Casdoor session
-    When "streamer-a" navigates to "/owncast/stream"
-    And "streamer-a" sets their stream details to title "Kill target" and description "About to be killed" and saves
-    And "streamer-a" resets their own stream visibility to internal
-    And "streamer-a" reloads their stream console
-    When "admin-domain-a" navigates to "/owncast/grants"
-    And "admin-domain-a" grants broadcast to "google:streamer-a@example.test"
-    Then "admin-domain-a" sees the applied result for "google:streamer-a@example.test" with type "broadcast"
-    When "streamer-a" tries going public
-    Then "streamer-a" sees the flip notice "Your stream is now public."
+    Given "e2e-owncast" signs in with a real Casdoor session
+    When "e2e-owncast" navigates to "/owncast/stream"
+    And "e2e-owncast" sets their stream details to title "Kill target" and description "About to be killed" and saves
+    And "e2e-owncast" resets their own stream visibility to internal
+    And "e2e-owncast" reloads their stream console
+    When "e2e-owncast-admin" navigates to "/owncast/grants"
+    And "e2e-owncast-admin" grants broadcast to "google:streamer-a@example.test"
+    Then "e2e-owncast-admin" sees the applied result for "google:streamer-a@example.test" with type "broadcast"
+    When "e2e-owncast" tries going public
+    Then "e2e-owncast" sees the flip notice "Your stream is now public."
     # The mod kills — the confirm dialog's exact message is asserted, then accepted.
-    Given "mod-a" signs in with a real Casdoor session
-    When "mod-a" navigates to "/owncast/moderation"
-    Then "mod-a" sees a moderation row for "google:streamer-a@example.test"
-    And "mod-a" sees the active badge on the row for "google:streamer-a@example.test"
-    When "mod-a" kills the stream of "google:streamer-a@example.test" accepting the confirm dialog
-    Then "mod-a" sees the moderation notice "Stream of google:streamer-a@example.test was killed — the streamer is banned from broadcasting."
-    And "mod-a" sees the banned badge on the row for "google:streamer-a@example.test"
-    And "mod-a" sees the moderation row visibility "internal" for "google:streamer-a@example.test"
-    And "mod-a" sees the kill action disabled with helptext on the row for "google:streamer-a@example.test"
-    And "mod-a" sees the restore action on the row for "google:streamer-a@example.test"
+    Given "e2e-mod" signs in with a real Casdoor session
+    When "e2e-mod" navigates to "/owncast/moderation"
+    Then "e2e-mod" sees a moderation row for "google:streamer-a@example.test"
+    And "e2e-mod" sees the active badge on the row for "google:streamer-a@example.test"
+    When "e2e-mod" kills the stream of "google:streamer-a@example.test" accepting the confirm dialog
+    Then "e2e-mod" sees the moderation notice "Stream of google:streamer-a@example.test was killed — the streamer is banned from broadcasting."
+    And "e2e-mod" sees the banned badge on the row for "google:streamer-a@example.test"
+    And "e2e-mod" sees the moderation row visibility "internal" for "google:streamer-a@example.test"
+    And "e2e-mod" sees the kill action disabled with helptext on the row for "google:streamer-a@example.test"
+    And "e2e-mod" sees the restore action on the row for "google:streamer-a@example.test"
     # Streamer consequence: forced internal, and the ban DENIES the next public
     # attempt even though the broadcast grant is still active (ban beats grant).
-    When "streamer-a" reloads their stream console
-    Then "streamer-a" sees current visibility "internal"
-    When "streamer-a" tries going public
-    Then "streamer-a" sees the broadcast-denied flip error
+    When "e2e-owncast" reloads their stream console
+    Then "e2e-owncast" sees current visibility "internal"
+    When "e2e-owncast" tries going public
+    Then "e2e-owncast" sees the broadcast-denied flip error
     # Restore lifts the ban; the ORIGINAL grant (never revoked) admits the
     # streamer again with no re-grant — proving restore only removes the ban.
-    When "mod-a" restores the stream of "google:streamer-a@example.test"
-    Then "mod-a" sees the moderation notice "Ban lifted for google:streamer-a@example.test — they may be re-granted broadcast."
-    And "mod-a" sees the active badge on the row for "google:streamer-a@example.test"
-    When "streamer-a" tries going public
-    Then "streamer-a" sees the flip notice "Your stream is now public."
+    When "e2e-mod" restores the stream of "google:streamer-a@example.test"
+    Then "e2e-mod" sees the moderation notice "Ban lifted for google:streamer-a@example.test — they may be re-granted broadcast."
+    And "e2e-mod" sees the active badge on the row for "google:streamer-a@example.test"
+    When "e2e-owncast" tries going public
+    Then "e2e-owncast" sees the flip notice "Your stream is now public."
 
   Scenario: dismissing the kill confirm fires no action
-    Given "admin-domain-a" signs in with a real Casdoor session
-    And "admin-domain-a" has cleared broadcast overrides for "google:streamer-a@example.test"
-    Given "streamer-a" signs in with a real Casdoor session
-    When "streamer-a" navigates to "/owncast/stream"
-    And "streamer-a" sets their stream details to title "Not killed" and description "Confirm dismissed" and saves
-    Given "mod-a" signs in with a real Casdoor session
-    When "mod-a" navigates to "/owncast/moderation"
-    Then "mod-a" sees a moderation row for "google:streamer-a@example.test"
-    When "mod-a" starts killing the stream of "google:streamer-a@example.test" but dismisses the confirm dialog
+    Given "e2e-owncast-admin" signs in with a real Casdoor session
+    And "e2e-owncast-admin" has cleared broadcast overrides for "google:streamer-a@example.test"
+    Given "e2e-owncast" signs in with a real Casdoor session
+    When "e2e-owncast" navigates to "/owncast/stream"
+    And "e2e-owncast" sets their stream details to title "Not killed" and description "Confirm dismissed" and saves
+    Given "e2e-mod" signs in with a real Casdoor session
+    When "e2e-mod" navigates to "/owncast/moderation"
+    Then "e2e-mod" sees a moderation row for "google:streamer-a@example.test"
+    When "e2e-mod" starts killing the stream of "google:streamer-a@example.test" but dismisses the confirm dialog
     # Positive row assertion FIRST (the view is settled), then the absence check:
     # the dismissed confirm banned nobody and surfaced no action notice.
-    Then "mod-a" sees the active badge on the row for "google:streamer-a@example.test"
-    And "mod-a" sees no moderation notice
+    Then "e2e-mod" sees the active badge on the row for "google:streamer-a@example.test"
+    And "e2e-mod" sees no moderation notice

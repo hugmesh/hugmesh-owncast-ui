@@ -20,29 +20,29 @@ Feature: Grant-to-public lifecycle — an admin grants, the streamer goes public
   So that a streamer I trust can take their stream public without re-logging
 
   Scenario: an admin grant lets the streamer's public flip succeed mid-session
-    Given "admin-domain-a" signs in with a real Casdoor session
-    And "admin-domain-a" has cleared broadcast overrides for "google:streamer-a@example.test"
+    Given "e2e-owncast-admin" signs in with a real Casdoor session
+    And "e2e-owncast-admin" has cleared broadcast overrides for "google:streamer-a@example.test"
     # Victim-creates-first: the streamer owns their stream before the admin acts.
-    Given "streamer-a" signs in with a real Casdoor session
-    When "streamer-a" navigates to "/owncast/stream"
-    And "streamer-a" sets their stream details to title "Streamer A goes live" and description "Live from brand A" and saves
-    And "streamer-a" resets their own stream visibility to internal
-    And "streamer-a" reloads their stream console
+    Given "e2e-owncast" signs in with a real Casdoor session
+    When "e2e-owncast" navigates to "/owncast/stream"
+    And "e2e-owncast" sets their stream details to title "Streamer A goes live" and description "Live from brand A" and saves
+    And "e2e-owncast" resets their own stream visibility to internal
+    And "e2e-owncast" reloads their stream console
     # Save round-trip proof: the details survived a full reload.
-    Then "streamer-a" sees stream details titled "Streamer A goes live" with description "Live from brand A"
-    And "streamer-a" sees current visibility "internal"
+    Then "e2e-owncast" sees stream details titled "Streamer A goes live" with description "Live from brand A"
+    And "e2e-owncast" sees current visibility "internal"
     # The fail-closed gate, denied live by the real guard (not just the UI).
-    And "streamer-a" sees the public-visibility option disabled
-    And "streamer-a" sees the broadcast-gate helptext
-    When "streamer-a" tries going public
-    Then "streamer-a" sees the broadcast-denied flip error
+    And "e2e-owncast" sees the public-visibility option disabled
+    And "e2e-owncast" sees the broadcast-gate helptext
+    When "e2e-owncast" tries going public
+    Then "e2e-owncast" sees the broadcast-denied flip error
     # The admin grants — a real write through the real console.
-    When "admin-domain-a" navigates to "/owncast/grants"
-    And "admin-domain-a" grants broadcast to "google:streamer-a@example.test"
-    Then "admin-domain-a" sees the applied result for "google:streamer-a@example.test" with type "broadcast"
+    When "e2e-owncast-admin" navigates to "/owncast/grants"
+    And "e2e-owncast-admin" grants broadcast to "google:streamer-a@example.test"
+    Then "e2e-owncast-admin" sees the applied result for "google:streamer-a@example.test" with type "broadcast"
     # Mid-session, no re-login: the streamer's next probe now succeeds and the
     # UI transitions out of the fail-closed state.
-    When "streamer-a" tries going public
-    Then "streamer-a" sees the flip notice "Your stream is now public."
-    And "streamer-a" sees current visibility "public"
-    And "streamer-a" sees the public-visibility option enabled
+    When "e2e-owncast" tries going public
+    Then "e2e-owncast" sees the flip notice "Your stream is now public."
+    And "e2e-owncast" sees current visibility "public"
+    And "e2e-owncast" sees the public-visibility option enabled

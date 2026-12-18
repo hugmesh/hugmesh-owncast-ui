@@ -58,33 +58,33 @@ export const SEED_USERS: SeedUser[] = [
   // ── Plain streamer — ROLE_OWNCAST only. Sees ONLY "My Stream"; the grants and
   //    moderation guards send them to /owncast/forbidden. Their public-visibility
   //    radio is DISABLED with helptext until an admin grants broadcast.
-  { username: 'streamer-a', passwordEnv: 'E2E_STREAMER_A_PASSWORD', provider: 'google', roles: ['user', 'owncast'], kind: 'streamer', domain: 'domain-a' },
+  { username: 'e2e-owncast', passwordEnv: 'E2E_OWNCAST_PASSWORD', provider: 'google', roles: ['user', 'owncast'], kind: 'streamer', domain: 'domain-a' },
   // A second streamer in a DIFFERENT brand — the cross-domain isolation target.
-  { username: 'streamer-b', passwordEnv: 'E2E_STREAMER_B_PASSWORD', provider: 'discord', roles: ['user', 'owncast'], kind: 'streamer', domain: 'domain-b' },
+  { username: 'e2e-tenant2-owncast', passwordEnv: 'E2E_TENANT2_OWNCAST_PASSWORD', provider: 'discord', roles: ['user', 'owncast'], kind: 'streamer', domain: 'domain-b' },
 
   // ── Mod — MODERATE (mod). Sees Moderation; the grants guard forbids them; and
   //    WITHOUT 'owncast' the My-Stream guard forbids them too (mods aren't
   //    automatically streamers). Their moderation actions are domain-scoped.
-  { username: 'mod-a', passwordEnv: 'E2E_MOD_A_PASSWORD', provider: 'google', roles: ['user', 'mod'], kind: 'mod', domain: 'domain-a' },
+  { username: 'e2e-mod', passwordEnv: 'E2E_MOD_PASSWORD', provider: 'google', roles: ['user', 'mod'], kind: 'mod', domain: 'domain-a' },
 
-  // ── Domain admins — MANAGE (admin) + MODERATE (admin inherits). admin-domain-a
+  // ── Domain admins — MANAGE (admin) + MODERATE (admin inherits). e2e-owncast-admin
   //    governs ONLY brand A; the cross-user isolation scenario asserts a domain-B
   //    streamer's grant is out of A's reach at the bff. Admin carries 'owncast'
   //    too so they have their own stream surface.
-  { username: 'admin-domain-a', passwordEnv: 'E2E_ADMIN_A_PASSWORD', provider: 'google',  roles: ['user', 'owncast', 'admin'], kind: 'admin', domain: 'domain-a' },
-  { username: 'admin-domain-b', passwordEnv: 'E2E_ADMIN_B_PASSWORD', provider: 'discord', roles: ['user', 'owncast', 'admin'], kind: 'admin', domain: 'domain-b' },
+  { username: 'e2e-owncast-admin', passwordEnv: 'E2E_OWNCAST_ADMIN_PASSWORD', provider: 'google',  roles: ['user', 'owncast', 'admin'], kind: 'admin', domain: 'domain-a' },
+  { username: 'e2e-tenant2-owncast-admin', passwordEnv: 'E2E_TENANT2_OWNCAST_ADMIN_PASSWORD', provider: 'discord', roles: ['user', 'owncast', 'admin'], kind: 'admin', domain: 'domain-b' },
 
   // ── Superadmin — MANAGE-ALL (the list-active + history SUPERADMIN read
   //    panels) + cross-domain. Carries 'owncast' here so the superadmin also has
   //    a My-Stream surface; canManageAll is the superadmin-only gate.
-  { username: 'superadmin', passwordEnv: 'E2E_SUPERADMIN_PASSWORD', provider: 'google', roles: ['user', 'owncast', 'superadmin'], kind: 'superadmin' },
+  { username: 'e2e-owncast-superadmin', passwordEnv: 'E2E_OWNCAST_SUPERADMIN_PASSWORD', provider: 'google', roles: ['user', 'owncast', 'superadmin'], kind: 'superadmin' },
 
   // ── Plain user — no owncast role at all. Even though the host let them reach
   //    the /owncast mount, EVERY child guard forbids them, and the default
   //    route (owncastLandingRedirect: first of stream/grants/moderation the
   //    role can open) has nowhere to send them but /owncast/forbidden. The
   //    floor of the DENY matrix and the "feature greyed-out / no access" surface.
-  { username: 'plain-user', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google', roles: ['user'], kind: 'user', domain: 'domain-a' },
+  { username: 'e2e-user', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google', roles: ['user'], kind: 'user', domain: 'domain-a' },
 ];
 
 /**

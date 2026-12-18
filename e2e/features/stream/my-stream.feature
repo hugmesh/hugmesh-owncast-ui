@@ -22,10 +22,10 @@ Feature: My Stream console — a streamer controls their own stream
     # REAL session: the details form only renders after the own-stream load
     # succeeds (a cookie-less seeded session would 401 into the load-error
     # branch and the form would never appear against a live stack).
-    Given "streamer-a" signs in with a real Casdoor session
-    When "streamer-a" navigates to "/owncast/stream"
-    Then "streamer-a" sees the "owncast-stream-title" view
-    And "streamer-a" can edit their stream title
+    Given "e2e-owncast" signs in with a real Casdoor session
+    When "e2e-owncast" navigates to "/owncast/stream"
+    Then "e2e-owncast" sees the "owncast-stream-title" view
+    And "e2e-owncast" can edit their stream title
 
   Scenario: a streamer without a broadcast grant cannot go public — disabled + helptext
     # REAL session + victim-creates-first: the visibility section only renders
@@ -33,21 +33,21 @@ Feature: My Stream console — a streamer controls their own stream
     # makes the fail-closed disabled+helptext state the live UI truth (the UI
     # stays fail-closed until a public flip is proven, whatever the server's
     # grant state).
-    Given "streamer-a" signs in with a real Casdoor session
-    When "streamer-a" navigates to "/owncast/stream"
-    And "streamer-a" sets their stream details to title "Gate check" and description "Fail-closed state" and saves
-    And "streamer-a" resets their own stream visibility to internal
-    And "streamer-a" reloads their stream console
-    Then "streamer-a" sees the "owncast-stream-title" view
-    And "streamer-a" sees the public-visibility option disabled
-    And "streamer-a" sees the broadcast-gate helptext
+    Given "e2e-owncast" signs in with a real Casdoor session
+    When "e2e-owncast" navigates to "/owncast/stream"
+    And "e2e-owncast" sets their stream details to title "Gate check" and description "Fail-closed state" and saves
+    And "e2e-owncast" resets their own stream visibility to internal
+    And "e2e-owncast" reloads their stream console
+    Then "e2e-owncast" sees the "owncast-stream-title" view
+    And "e2e-owncast" sees the public-visibility option disabled
+    And "e2e-owncast" sees the broadcast-gate helptext
 
   Scenario: a user with no owncast role is sent to the in-remote forbidden screen (DENY)
-    Given "plain-user" has a seeded session
-    When "plain-user" navigates to "/owncast/stream"
-    Then "plain-user" is sent to the owncast forbidden screen
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/owncast/stream"
+    Then "e2e-user" is sent to the owncast forbidden screen
 
   Scenario: the default owncast route guards the same as /owncast/stream (DENY redirect)
-    Given "plain-user" has a seeded session
-    When "plain-user" navigates to "/owncast"
-    Then "plain-user" is sent to the owncast forbidden screen
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/owncast"
+    Then "e2e-user" is sent to the owncast forbidden screen
