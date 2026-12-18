@@ -19,21 +19,21 @@ Feature: Superadmin exemption — a superadmin goes public with no broadcast gra
   So that the platform operator is never locked out of their own surface
 
   Scenario: the fail-closed gate renders, then the try-public probe succeeds grant-free
-    Given "superadmin" signs in with a real Casdoor session
+    Given "e2e-owncast-superadmin" signs in with a real Casdoor session
     # Pin the no-grant default-deny state for the superadmin's own subject.
-    And "superadmin" has cleared broadcast overrides for "google:superadmin@example.test"
-    When "superadmin" navigates to "/owncast/stream"
-    And "superadmin" sets their stream details to title "Operator stream" and description "Superadmin guard exemption" and saves
-    And "superadmin" resets their own stream visibility to internal
-    And "superadmin" reloads their stream console
-    Then "superadmin" sees current visibility "internal"
+    And "e2e-owncast-superadmin" has cleared broadcast overrides for "google:superadmin@example.test"
+    When "e2e-owncast-superadmin" navigates to "/owncast/stream"
+    And "e2e-owncast-superadmin" sets their stream details to title "Operator stream" and description "Superadmin guard exemption" and saves
+    And "e2e-owncast-superadmin" resets their own stream visibility to internal
+    And "e2e-owncast-superadmin" reloads their stream console
+    Then "e2e-owncast-superadmin" sees current visibility "internal"
     # The UI cannot know about the exemption, so it fail-closed-disables public
     # (with the canonical helptext) even for the superadmin…
-    And "superadmin" sees the public-visibility option disabled
-    And "superadmin" sees the broadcast-gate helptext
+    And "e2e-owncast-superadmin" sees the public-visibility option disabled
+    And "e2e-owncast-superadmin" sees the broadcast-gate helptext
     # …and the probe is the recovery path: the LIVE guard exempts SUPERADMIN,
     # so the flip succeeds with no grant on file.
-    When "superadmin" tries going public
-    Then "superadmin" sees the flip notice "Your stream is now public."
-    And "superadmin" sees current visibility "public"
-    And "superadmin" sees the public-visibility option enabled
+    When "e2e-owncast-superadmin" tries going public
+    Then "e2e-owncast-superadmin" sees the flip notice "Your stream is now public."
+    And "e2e-owncast-superadmin" sees current visibility "public"
+    And "e2e-owncast-superadmin" sees the public-visibility option enabled

@@ -15,30 +15,30 @@ Feature: Broadcast grants console — admin gates who may broadcast
   So that I gate whether each streamer's stream may go public
 
   Scenario: an admin reaches the grants console and sees the action form (ALLOW)
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/owncast/grants"
-    Then "admin-domain-a" sees the "owncast-grants-title" view
-    And "admin-domain-a" sees the grant-action form
+    Given "e2e-owncast-admin" has a seeded session
+    When "e2e-owncast-admin" navigates to "/owncast/grants"
+    Then "e2e-owncast-admin" sees the "owncast-grants-title" view
+    And "e2e-owncast-admin" sees the grant-action form
 
   Scenario: a plain admin does NOT see the superadmin-only active-grants + history panels
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/owncast/grants"
-    Then "admin-domain-a" sees the grant-action form
-    And "admin-domain-a" does not see the active-grants panel
+    Given "e2e-owncast-admin" has a seeded session
+    When "e2e-owncast-admin" navigates to "/owncast/grants"
+    Then "e2e-owncast-admin" sees the grant-action form
+    And "e2e-owncast-admin" does not see the active-grants panel
 
   Scenario: a superadmin additionally sees the active-grants read panel (MANAGE-ALL)
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/owncast/grants"
-    Then "superadmin" sees the "owncast-grants-title" view
-    And "superadmin" sees the grant-action form
-    And "superadmin" sees the active-grants panel
+    Given "e2e-owncast-superadmin" has a seeded session
+    When "e2e-owncast-superadmin" navigates to "/owncast/grants"
+    Then "e2e-owncast-superadmin" sees the "owncast-grants-title" view
+    And "e2e-owncast-superadmin" sees the grant-action form
+    And "e2e-owncast-superadmin" sees the active-grants panel
 
   Scenario: a mod cannot reach the grants console — forbidden (DENY)
-    Given "mod-a" has a seeded session
-    When "mod-a" navigates to "/owncast/grants"
-    Then "mod-a" is sent to the owncast forbidden screen
+    Given "e2e-mod" has a seeded session
+    When "e2e-mod" navigates to "/owncast/grants"
+    Then "e2e-mod" is sent to the owncast forbidden screen
 
   Scenario: a streamer cannot reach the grants console — forbidden (DENY)
-    Given "streamer-a" has a seeded session
-    When "streamer-a" navigates to "/owncast/grants"
-    Then "streamer-a" is sent to the owncast forbidden screen
+    Given "e2e-owncast" has a seeded session
+    When "e2e-owncast" navigates to "/owncast/grants"
+    Then "e2e-owncast" is sent to the owncast forbidden screen
