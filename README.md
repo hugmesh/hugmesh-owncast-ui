@@ -77,8 +77,8 @@ headless.
   contract section below). The CSP is shipped.
 - `pentest:dast` (`.gitlab-ci.yml`) fetches the shared OWASP harness at CI time
   (a shallow clone of `hugmesh-generator` into `.pentest-harness`), but no run
-  of the pen-test stage has been verified yet. The opt-in k6 load leg is not
-  wired (an operator decision).
+  of the pen-test stage has been verified yet. The k6 load leg, `pentest:load`,
+  is manual only and has not been run either.
 - The e2e harness has never run against a live stack from this repo (it needs
   the host shell, owncast-bff and a Casdoor seed). Only the offline
   compile-and-discover gate has run.
@@ -439,8 +439,10 @@ registry push) and **`pentest`** (jobs defined, first run pending).
 > (ref `main`) into `.pentest-harness` and points `PENTEST_HARNESS_DIR` there,
 > then runs the base template's own `before_script` (harness check + pinned
 > nuclei). `bash scripts/test-pentest-dast-wiring.sh` checks that wiring
-> offline. No run of this stage has been verified. The opt-in k6 load leg
-> (`.pentest-load`) is not wired here; that waits on an operator decision.
+> offline. No run of this stage has been verified. The k6 load leg,
+> `pentest:load` (extends `.pentest-load`), fetches the harness the same way and
+> starts only by hand: in a pipeline run with `PENTEST_LOAD=1`, press play on the
+> job. It never runs on a schedule. The same script checks that it stays manual.
 
 ## Roadmap
 
@@ -457,8 +459,8 @@ done and nothing is open for it.
 - **Continuous-OWASP CI stage: jobs defined, first run pending** (no open branch
   or PR; the earlier attempt, PR #14, was closed unmerged). SCA is
   self-contained. The DAST leg (ZAP + nuclei templates) now fetches the shared
-  harness at CI time, but no pipeline run has confirmed it scans yet, and the
-  k6 load leg is unwired pending an operator decision (see **Develop**).
+  harness at CI time, but no pipeline run has confirmed it scans yet. The k6
+  load leg is wired as a manual-only job and has not been run (see **Develop**).
 
 Per-domain federated per-user video remotes (templated like profile cards) are a
 platform-level Owncast capability tracked outside this remote. This repo is the
