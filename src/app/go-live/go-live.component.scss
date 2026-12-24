@@ -1,0 +1,173 @@
+@use 'controls';
+
+.go-live {
+  max-width: 60rem;
+  display: grid;
+  gap: 1rem;
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  &__kinds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  &__kind {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font: inherit;
+    color: var(--owncast-text);
+    background: var(--owncast-surface);
+    border: 2px solid var(--owncast-border);
+    border-radius: var(--owncast-radius);
+    cursor: pointer;
+
+    span {
+      color: var(--owncast-text-muted);
+      font-size: 0.875rem;
+    }
+
+    &:hover,
+    &[aria-pressed='true'] {
+      border-color: var(--owncast-accent);
+    }
+  }
+
+  &__stage {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--owncast-border);
+    border-radius: var(--owncast-radius);
+  }
+
+  &__picture {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  // Behind the canvas and see-through, but not hidden: a hidden frame stops drawing.
+  &__holder {
+    position: absolute;
+    inset: 0 auto auto 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.35rem;
+    background: #c1121f;
+    color: #ffffff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__over {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+    color: #ffffff;
+    background: rgb(0 0 0 / 55%);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  &__level {
+    width: 9rem;
+    height: 0.9rem;
+  }
+
+  &__camera {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    select {
+      max-width: 16rem;
+      padding: 0.4rem;
+      font: inherit;
+      color: var(--owncast-text);
+      background: var(--owncast-bg);
+      border: 1px solid var(--owncast-border);
+      border-radius: var(--owncast-radius);
+    }
+  }
+
+  &__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: 0.4rem;
+      padding: 0;
+      font-weight: 600;
+    }
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.8rem;
+    font: inherit;
+    color: var(--owncast-text);
+    background: var(--owncast-surface);
+    border: 1px solid var(--owncast-border);
+    border-radius: 999px;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      color: var(--owncast-accent-on, #ffffff);
+      background: var(--owncast-accent);
+      border-color: var(--owncast-accent);
+    }
+  }
+
+  &__swatch {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 40%);
+  }
+
+  &__title {
+    margin: 0;
+
+    input {
+      box-sizing: border-box;
+    }
+  }
+
+  &__start {
+    min-width: 10rem;
+    min-height: 2.75rem;
+    font-size: 1.05rem;
+  }
+}

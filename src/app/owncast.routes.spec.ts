@@ -110,9 +110,9 @@ describe('OWNCAST_ROUTES bare /owncast landing (first reachable view)', () => {
     expect(r.forbidden).toBeFalse();
   });
 
-  it('a streamer who is also an admin still lands on My Stream (stream comes first)', async () => {
+  it('a streamer who is also an admin still lands on Go live (streaming comes first)', async () => {
     const r = await land(['user', 'owncast', 'admin']);
-    expect(r.url).toBe('/owncast/stream');
+    expect(r.url).toBe('/owncast/live');
     expect(r.forbidden).toBeFalse();
   });
 

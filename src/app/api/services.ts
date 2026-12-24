@@ -4,3 +4,4 @@
 export { OwncastStreamSelfService } from './services/owncast-stream-self.service';
 export { OwncastModerationService } from './services/owncast-moderation.service';
 export { OwncastBroadcastAccessService } from './services/owncast-broadcast-access.service';
+export { OwncastLiveService } from './services/owncast-live.service';

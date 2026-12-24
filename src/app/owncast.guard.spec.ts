@@ -85,9 +85,9 @@ describe('owncast guards (per-view role gating)', () => {
       return { canStream: () => stream, canManage: () => manage, canModerate: () => moderate } as unknown as Caps;
     }
 
-    it('a streamer lands on stream, whatever else they hold', () => {
-      expect(owncastLandingView(caps(true, false, false))).toBe('stream');
-      expect(owncastLandingView(caps(true, true, true))).toBe('stream');
+    it('a streamer lands on Go live, whatever else they hold', () => {
+      expect(owncastLandingView(caps(true, false, false))).toBe('live');
+      expect(owncastLandingView(caps(true, true, true))).toBe('live');
     });
     it('an admin/superadmin WITHOUT the streamer role lands on grants (not stream → forbidden)', () => {
       expect(owncastLandingView(caps(false, true, true))).toBe('grants');

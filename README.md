@@ -23,6 +23,21 @@ It does two things:
 | @angular-architects/native-federation | 22.x |
 | ng-openapi-gen | 1.0.5 |
 
+## Go live
+
+`/owncast/live` starts a stream from the browser: the camera, the member's 2D character (Character
+Studio) or their 3D character (Character Forge), with the microphone. What is on the canvas is what
+viewers get, 1280×720.
+
+- `go-live/live-sources.ts` opens the three pictures. The 2D character is drawn by
+  `/character-studio/talking-figure.js`; the 3D one by the 3D room's portrait view in a frame on the
+  same origin. Their mouths follow the microphone.
+- `go-live/broadcaster.service.ts` records the canvas and posts it in pieces of about a second.
+- `go-live/ticker.ts` keeps all of it moving while the tab is in the background.
+
+It needs an active broadcast grant, and a mesh whose owncast-bff-api has a converter (`OWNCAST_INGEST_URL`).
+My Stream plays the stream with hls.js, fetched when there is something to play.
+
 ## Status
 
 This reflects the code on `main` as of 2026-10-07 and the project's own checks:
