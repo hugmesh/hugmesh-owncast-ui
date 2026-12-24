@@ -27,3 +27,11 @@ export type { BroadcastAccessHistory$Params as BroadcastAccessHistory$Params } f
 export { broadcastAccessHistory as broadcastAccessHistory } from './fn/owncast-broadcast-access/broadcast-access-history';
 export type { RevokeBroadcastAccess$Params as RevokeBroadcastAccess$Params } from './fn/owncast-broadcast-access/revoke-broadcast-access';
 export { revokeBroadcastAccess as revokeBroadcastAccess } from './fn/owncast-broadcast-access/revoke-broadcast-access';
+export type { GetLiveStatus$Params as GetLiveStatus$Params } from './fn/owncast-live/get-live-status';
+export { getLiveStatus as getLiveStatus } from './fn/owncast-live/get-live-status';
+export type { StartLive$Params as StartLive$Params } from './fn/owncast-live/start-live';
+export { startLive as startLive } from './fn/owncast-live/start-live';
+export type { SendLivePiece$Params as SendLivePiece$Params } from './fn/owncast-live/send-live-piece';
+export { sendLivePiece as sendLivePiece } from './fn/owncast-live/send-live-piece';
+export type { StopLive$Params as StopLive$Params } from './fn/owncast-live/stop-live';
+export { stopLive as stopLive } from './fn/owncast-live/stop-live';

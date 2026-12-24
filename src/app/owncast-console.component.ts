@@ -19,11 +19,12 @@ interface OwncastNavItem {
  *
  * The nav items are SHOWN BY ROLE (defence-in-depth; the child guards + the bff
  * are authoritative):
+ *   Go live    (live)       — shown to STREAM   (ROLE_OWNCAST).
  *   My Stream  (stream)     — shown to STREAM   (ROLE_OWNCAST).
  *   Avatar cam (avatar-cam) — shown to STREAM   (ROLE_OWNCAST).
  *   Broadcast grants (grants) — shown to MANAGE (admin|superadmin).
  *   Moderation (moderation) — shown to MODERATE (mod|admin|superadmin).
- * So a plain STREAMER sees only My Stream; a MOD additionally sees Moderation;
+ * So a plain STREAMER sees Go live, My Stream and Avatar cam; a MOD additionally sees Moderation;
  * an ADMIN additionally sees Broadcast grants; a SUPERADMIN sees everything.
  * (canStream() — itself just ROLE_OWNCAST — is NOT always true here: admin and
  * superadmin sessions reach the /owncast mount without the bare 'owncast' role,
@@ -51,6 +52,13 @@ export class OwncastConsoleComponent {
   active = 0;
 
   readonly items: OwncastNavItem[] = [
+    {
+      path: 'live',
+      label: 'Go live',
+      aria: 'Go live — stream your camera or your avatar from this browser',
+      help: 'Start a stream from this browser: your camera, your 2D character or your 3D character, with your microphone. Requires the owncast role.',
+      show: () => this.session.canStream(),
+    },
     {
       path: 'stream',
       label: 'My Stream',

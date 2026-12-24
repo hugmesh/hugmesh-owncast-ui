@@ -147,8 +147,8 @@
       </section>
 
       <!-- ── In-platform video preview (embedded Owncast HLS player) ──
-           Bound to the bff's typed playbackUrl. Prefers hls.js when a federation
-           host has loaded it; otherwise native <video> HLS playback. -->
+           Bound to the bff's typed playbackUrl. Uses hls.js, fetched when needed;
+           otherwise native <video> HLS playback. -->
       <section
         class="owncast-stream__video owncast-panel"
         aria-labelledby="owncast-stream-video-title"
@@ -186,6 +186,7 @@
             <p class="owncast-error" role="alert" data-testid="owncast-stream-player-error">
               {{ playerError() }}
             </p>
+            <button type="button" class="owncast-btn owncast-btn--secondary" (click)="retryPlayer()">Try again</button>
           }
         } @else {
           <div

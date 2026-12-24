@@ -27,6 +27,7 @@
     "@softarc/native-federation-node": "^3.5.5",
     "dompurify": "^3.2.4",
     "es-module-shims": "^2.8.1",
+    "hls.js": "^1.7.5",
     "rxjs": "^7.8.2",
     "tslib": "^2.6.0",
     "zone.js": "^0.16.1"
