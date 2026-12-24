@@ -4,7 +4,6 @@ import { OwncastStreamComponent } from './owncast-stream.component';
 import { OwncastGrantsComponent } from './owncast-grants.component';
 import { OwncastModerationComponent } from './owncast-moderation.component';
 import { OwncastForbiddenComponent } from './owncast-forbidden.component';
-import { GoLiveComponent } from './go-live/go-live.component';
 import { AvatarCamComponent } from './avatar-cam/avatar-cam.component';
 import { owncastStreamGuard, owncastManageGuard, owncastModGuard, owncastLandingRedirect } from './owncast.guard';
 
@@ -40,7 +39,6 @@ export const OWNCAST_ROUTES: Routes = [
     component: OwncastConsoleComponent,
     children: [
       { path: '', pathMatch: 'full', redirectTo: owncastLandingRedirect },
-      { path: 'live', component: GoLiveComponent, canActivate: [owncastStreamGuard] },
       { path: 'stream', component: OwncastStreamComponent, canActivate: [owncastStreamGuard] },
       // The avatar cam is a streamer's tool, gated exactly like My Stream.
       { path: 'avatar-cam', component: AvatarCamComponent, canActivate: [owncastStreamGuard] },

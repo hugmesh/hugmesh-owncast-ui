@@ -14,7 +14,13 @@ import { FormsModule } from '@angular/forms';
 
 import { OwncastService, OwncastStream, OwncastApiError, Visibility } from './owncast.service';
 
-/** The little of hls.js that is used here; tests stand in for it. */
+/**
+ * Minimal structural typing for an hls.js instance + constructor, used ONLY when
+ * a federation host has already loaded hls.js onto `window` (`window.Hls`). We do
+ * NOT take a hard npm dependency on hls.js — when it is absent the player falls
+ * back to NATIVE HLS playback (Safari / WebKit / any browser whose <video> can
+ * play `application/vnd.apple.mpegurl`). This keeps the change additive.
+ */
 interface HlsInstance {
   loadSource(url: string): void;
   attachMedia(video: HTMLVideoElement): void;
@@ -26,13 +32,11 @@ interface HlsCtor {
   isSupported(): boolean;
   Events: { MANIFEST_PARSED: string; ERROR: string };
 }
-const NOTHING_TO_PLAY = 'There is nothing to play right now. A stream appears here a few seconds after it goes live.';
-
-/** A player that is on the page already, else hls.js, fetched when there is something to play. */
-async function loadHls(): Promise<HlsCtor | null> {
+function resolveHls(): HlsCtor | null {
   const g = globalThis as unknown as { Hls?: HlsCtor };
-  const Hls = g.Hls ?? (await import('hls.js')).default as unknown as HlsCtor;
-  return typeof Hls.isSupported === 'function' && Hls.isSupported() ? Hls : null;
+  return g.Hls && typeof g.Hls.isSupported === 'function' && g.Hls.isSupported()
+    ? g.Hls
+    : null;
 }
 
 /**
@@ -140,7 +144,7 @@ export class OwncastStreamComponent implements OnInit, OnDestroy {
       const url = this.playbackUrl();
       // Read the signal so the effect re-runs when it changes; actual DOM wiring
       // is deferred to a microtask so @ViewChild has resolved post-render.
-      queueMicrotask(() => void this.attachPlayer(url));
+      queueMicrotask(() => this.attachPlayer(url));
     });
   }
 
@@ -276,23 +280,14 @@ export class OwncastStreamComponent implements OnInit, OnDestroy {
     }
   }
 
-  /** Replaced in tests. */
-  hlsPlayer = loadHls;
-
-  /** Load the player again, e.g. after going live a moment ago. */
-  retryPlayer(): void {
-    this.attachedUrl = '';
-    void this.attachPlayer(this.playbackUrl());
-  }
-
   /**
-   * Wire the <video> element to the HLS source. Prefers hls.js, which is fetched
-   * when there is something to play (Media Source Extensions, broad browser support); else
+   * Wire the <video> element to the HLS source. Prefers hls.js when a federation
+   * host has loaded it (Media Source Extensions, broad browser support); else
    * falls back to NATIVE HLS for browsers whose <video> can play an HLS manifest
    * directly. If neither is possible, surfaces a player error (role="alert").
    * Idempotent: re-attaching the same URL is a no-op.
    */
-  private async attachPlayer(url: string): Promise<void> {
+  private attachPlayer(url: string): void {
     const video = this.playerRef?.nativeElement;
     if (!video) return;
     if (!url) {
@@ -307,20 +302,14 @@ export class OwncastStreamComponent implements OnInit, OnDestroy {
     this.playerError.set('');
     this.playerLoading.set(true);
 
-    const Hls = await this.hlsPlayer().catch(() => null);
-    if (this.attachedUrl !== url) {
-      return;   // another stream, or the page was left, while the player was loading
-    }
+    const Hls = resolveHls();
     if (Hls) {
       const hls = new Hls();
       this.hls = hls;
       hls.on(Hls.Events.MANIFEST_PARSED, () => this.playerLoading.set(false));
-      hls.on(Hls.Events.ERROR, (...args) => {
-        // It recovers from small gaps by itself.
-        if ((args[1] as { fatal?: boolean } | undefined)?.fatal) {
-          this.playerLoading.set(false);
-          this.playerError.set(NOTHING_TO_PLAY);
-        }
+      hls.on(Hls.Events.ERROR, () => {
+        this.playerLoading.set(false);
+        this.playerError.set('The stream player could not load this stream.');
       });
       hls.loadSource(url);
       hls.attachMedia(video);
@@ -331,7 +320,7 @@ export class OwncastStreamComponent implements OnInit, OnDestroy {
     if (video.canPlayType('application/vnd.apple.mpegurl')) {
       const onError = () => {
         this.playerLoading.set(false);
-        this.playerError.set(NOTHING_TO_PLAY);
+        this.playerError.set('The stream player could not load this stream.');
       };
       this.mediaErrorHandler = onError;
       video.addEventListener('error', onError);
@@ -364,7 +353,6 @@ export class OwncastStreamComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.attachedUrl = '';
     this.teardownPlayer();
   }
 

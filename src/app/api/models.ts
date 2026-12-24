@@ -6,7 +6,6 @@ export type { AccessList } from './models/access-list';
 export type { ActionResult } from './models/action-result';
 export type { GrantOrBan } from './models/grant-or-ban';
 export type { ModAction } from './models/mod-action';
-export type { Status } from './models/status';
 export type { Stream } from './models/stream';
 export type { StreamList } from './models/stream-list';
 export type { StreamRow } from './models/stream-row';

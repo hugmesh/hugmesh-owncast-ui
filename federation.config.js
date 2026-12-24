@@ -17,6 +17,4 @@ module.exports = hugmeshRemote({
   exposes: {
     './Owncast': './src/app/owncast.routes.ts',
   },
-  // Only this remote plays video; it is fetched when there is something to play.
-  extraSkip: ['hls.js'],
 });
