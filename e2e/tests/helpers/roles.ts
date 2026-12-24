@@ -81,7 +81,7 @@ export const SEED_USERS: SeedUser[] = [
 
   // ── Plain user — no owncast role at all. Even though the host let them reach
   //    the /owncast mount, EVERY child guard forbids them, and the default
-  //    route (owncastLandingRedirect: first of live/grants/moderation the
+  //    route (owncastLandingRedirect: first of stream/grants/moderation the
   //    role can open) has nowhere to send them but /owncast/forbidden. The
   //    floor of the DENY matrix and the "feature greyed-out / no access" surface.
   { username: 'e2e-user', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google', roles: ['user'], kind: 'user', domain: 'domain-a' },

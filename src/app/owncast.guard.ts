@@ -50,7 +50,7 @@ export const owncastModGuard: CanActivateFn = () => {
  * The console's landing view — where a bare /owncast sends this session. The
  * first child view the session's role can actually open, in nav order:
  *
- *   live        when canStream   (ROLE_OWNCAST)
+ *   stream      when canStream   (ROLE_OWNCAST)
  *   grants      when canManage   (ADMIN | SUPERADMIN)
  *   moderation  when canModerate (MOD | ADMIN | SUPERADMIN)
  *   forbidden   when none of the above applies
@@ -64,10 +64,10 @@ export const owncastModGuard: CanActivateFn = () => {
  * Returns a path RELATIVE to the console mount, like the old static redirect,
  * so it lands under whatever path the host mounts the remote at (/owncast).
  */
-export type OwncastLandingView = 'live' | 'grants' | 'moderation' | 'forbidden';
+export type OwncastLandingView = 'stream' | 'grants' | 'moderation' | 'forbidden';
 
 export function owncastLandingView(session: Pick<SessionService, 'canStream' | 'canManage' | 'canModerate'>): OwncastLandingView {
-  if (session.canStream()) return 'live';
+  if (session.canStream()) return 'stream';
   if (session.canManage()) return 'grants';
   if (session.canModerate()) return 'moderation';
   return 'forbidden';
