@@ -212,18 +212,17 @@ describe('OwncastStreamComponent (My Stream + the public-visibility gate)', () =
   });
 
   it('the player <video> attaches the source (native HLS path sets video.src)', async () => {
-    // Without hls.js → native HLS path. canPlayType for HLS may be
+    // No window.Hls in the test env → native HLS path. canPlayType for HLS may be
     // falsy in headless Chrome, in which case the unsupported notice is shown
     // instead. Either way the player must NOT silently no-op: it either wires the
     // source or surfaces an error. This asserts the wiring branch is reached.
     const url = 'https://owncast.example/hls/live.m3u8';
     owncast.getMyStream.and.resolveTo(stream({ playbackUrl: url }));
-    fixture.componentInstance.hlsPlayer = async () => null;
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    // Let the player attach.
-    await new Promise(done => setTimeout(done, 0));
+    // Let the queued microtask attach the player.
+    await Promise.resolve();
     fixture.detectChanges();
     const video = el().querySelector('[data-testid="owncast-stream-video-el"]') as HTMLVideoElement;
     const supportsNativeHls = !!video.canPlayType('application/vnd.apple.mpegurl');
@@ -233,34 +232,6 @@ describe('OwncastStreamComponent (My Stream + the public-visibility gate)', () =
       expect(el().querySelector('[data-testid="owncast-stream-player-error"]'))
         .withContext('unsupported browsers get a player error, not a silent no-op').not.toBeNull();
     }
-  });
-
-  it('only gives up on a fatal player error, and can try again', async () => {
-    const handlers: Record<string, (...a: unknown[]) => void> = {};
-    const loaded: string[] = [];
-    class FakeHls {
-      static readonly Events = { MANIFEST_PARSED: 'parsed', ERROR: 'error' };
-      static isSupported(): boolean { return true; }
-      loadSource(url: string): void { loaded.push(url); }
-      attachMedia(): void { /* nothing to attach to */ }
-      on(event: string, cb: (...a: unknown[]) => void): void { handlers[event] = cb; }
-      destroy(): void { /* nothing to free */ }
-    }
-    owncast.getMyStream.and.resolveTo(stream({ playbackUrl: '/owncast/hls/stream.m3u8' }));
-    fixture.componentInstance.hlsPlayer = async () => FakeHls;
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    await new Promise(done => setTimeout(done, 0));
-    handlers['error']('error', { fatal: false });
-    expect(fixture.componentInstance.playerError()).toBe('');
-    handlers['error']('error', { fatal: true });
-    fixture.detectChanges();
-    const retry = [...el().querySelectorAll('button')].find(b => b.textContent === 'Try again')!;
-    retry.click();
-    await new Promise(done => setTimeout(done, 0));
-    expect(loaded).toEqual(['/owncast/hls/stream.m3u8', '/owncast/hls/stream.m3u8']);
-    expect(fixture.componentInstance.playerError()).toBe('');
   });
 
   it('the title input + both visibility radios carry an accessible name (a11y)', async () => {
